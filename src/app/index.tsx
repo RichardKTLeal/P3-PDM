@@ -4,21 +4,29 @@ import {
   Text,
   Button,
   Image,
-  View,
   StyleSheet,
+  View,
 } from "react-native";
 
 export default function App() {
   const [gatos, setGatos] = useState([]);
 
   async function carregarGatos() {
-    const resposta = await fetch(
-      "https://api.thecatapi.com/v1/images/search?limit=5"
-    );
+    try {
+      const resposta = await fetch(
+        "https://api.thecatapi.com/v1/images/search?limit=5"
+      );
 
-    const dados = await resposta.json();
+      if (!resposta.ok) {
+        throw new Error();
+      }
 
-    setGatos(dados.slice(0, 5));
+      const dados = await resposta.json();
+
+      setGatos(dados.slice(0, 5));
+    } catch {
+      alert("Erro ao carregar as imagens.");
+    }
   }
 
   return (
