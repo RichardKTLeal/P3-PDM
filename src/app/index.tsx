@@ -5,6 +5,7 @@ import {
   Button,
   Image,
   View,
+  StyleSheet,
 } from "react-native";
 
 export default function App() {
@@ -21,8 +22,10 @@ export default function App() {
   }
 
   return (
-    <ScrollView>
-      <Text>Galeria de Gatos</Text>
+    <ScrollView style={styles.container}>
+      <Text style={styles.titulo}>
+        Galeria de Gatos
+      </Text>
 
       <Button
         title="Buscar 5 Gatos"
@@ -33,13 +36,33 @@ export default function App() {
         <View key={gato.id}>
           <Image
             source={{ uri: gato.url }}
-            style={{
-              width: 220,
-              height: 400,
-            }}
+            style={styles.imagem}
           />
         </View>
       ))}
     </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    marginTop: 50,
+    padding: 10,
+  },
+
+  titulo: {
+    fontSize: 28,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 20,
+  },
+
+  imagem: {
+    width: 220,
+    height: 400,
+    marginTop: 15,
+    borderRadius: 10,
+    alignSelf: "center",
+  },
+});
